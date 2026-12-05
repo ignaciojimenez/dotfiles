@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false  # nothing here pushes; don't leave the token in .git/config
 
       - name: Run shellcheck
         # SC1090/SC1091: dynamic source paths (~/.foo, $SCRIPT_DIR/...) — by design.
@@ -42,6 +44,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false  # nothing here pushes; don't leave the token in .git/config
 
       - name: Install zsh
         run: sudo apt-get update && sudo apt-get install -y zsh
@@ -73,6 +77,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false  # nothing here pushes; don't leave the token in .git/config
       # Pinned to the ansible-core the test was last verified against locally,
       # in a venv of our own: the image ships one, root-owned, that pipx can
       # neither replace nor be relied on to match.
@@ -91,6 +97,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false  # nothing here pushes; don't leave the token in .git/config
       - name: Validate Brewfile parses
         run: brew bundle list --file=thefiles/Brewfile
 
@@ -98,6 +106,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false  # nothing here pushes; don't leave the token in .git/config
       # The runner's own HOME ships a ~/.gitconfig, which is a conflict, and a
       # conflict fails the run. So the clean-box case runs in an empty HOME,
       # and the conflict case is forced separately to prove it still fails.
